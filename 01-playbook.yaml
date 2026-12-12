@@ -1,7 +1,6 @@
-- name: debug
+- name: ping
   hosts: local
   connection: local
-  tasks:
-  - name: 
-      ansible.builtin.debug:
-        msg: "Hello Ansible..!"
+  tasks: 
+  - name: ping 
+    ansible.builtin.ping:

@@ -2,6 +2,6 @@
   hosts: local
   connection: local
   tasks:
-  - name : 
+  - name: 
       ansible.builtin.debug:
         msg: "Hello Ansible..!"

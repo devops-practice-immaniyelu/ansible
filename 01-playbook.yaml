@@ -1,5 +1,7 @@
-- name: ping the server
-  hosts: localhost
+- name: debug
+  hosts: local
+  connection: local
   tasks:
-  - name : #ping the server
-     ping
+  - name : 
+      ansible.builtin.debug:
+        msg: "Hello Ansible..!"

@@ -1,0 +1,36 @@
+- name: "Immaniyelu B"
+  dob: "10-apr-86"
+  mobile: "973344"
+  address: 
+    - type: temp
+      street: hanuman 
+      apartment: hha
+      city: hyd
+    - type: "permanent"
+      street: hanuman
+      apartment: hhh
+      city: hyd
+- name: "Immaniyelu c"
+  dob: "10-apr-86"
+  mobile: "973344"
+  address: 
+    - type: temp
+      street: hanuman 
+      apartment: hha
+      city: hyd
+    - type: "permanent"
+      street: hanuman
+      apartment: hhh
+      city: hyd
+- name: "Immaniyelu d"
+  dob: "10-apr-86"
+  mobile: "973344"
+  address: 
+    - type: temp
+      street: hanuman 
+      apartment: hha
+      city: hyd
+    - type: "permanent"
+      street: hanuman
+      apartment: hhh
+      city: hyd

@@ -1,4 +1,4 @@
-- name: file level inventory
+- name:  inventory
   hosts:  localhost
   connection: local
   tasks:

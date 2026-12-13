@@ -1,7 +1,7 @@
 name: debug
-  hosts: localhost
-  connection: localhost
-  tasks: 
-  - name: debug
-    ansible.builtin.debug:
-      msg: "Hello world !!" 
+hosts: localhost
+connection: local
+tasks: 
+- name: debug
+  ansible.builtin.debug:
+    msg: "Hello world !!" 

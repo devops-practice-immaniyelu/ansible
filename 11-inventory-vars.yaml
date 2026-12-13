@@ -1,0 +1,8 @@
+- name: file level inventory
+  hosts:  localhost
+  connection: local
+  tasks:
+  - name: print variable from inventory file
+    ansible.builtin.debug:
+      msg: "Hello  I am learning {{course}} from trainer {{trainer}} ,duration {{duration}}"
+

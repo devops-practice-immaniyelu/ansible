@@ -1,0 +1,11 @@
+- name: demo on variables
+  hosts: localhost  
+  connection: local
+  vars:
+    course: "ansible"
+    trainer: "immu"
+    duration: 150 hrs
+  tasks:
+    name:
+    - ansible.builtin.debug:
+        msg: "Hi I am learning {{ course }} from {{ trainer}} and course duration {{duration}}"

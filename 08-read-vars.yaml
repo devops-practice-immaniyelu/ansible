@@ -1,7 +1,7 @@
 - name: read variables
   hosts: localhost
   connection: local
-  var_prompt:
+  vars_prompt:
   - name:
     ansible.builtin.debug:
       msg: Hi

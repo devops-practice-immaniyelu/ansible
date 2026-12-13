@@ -2,6 +2,10 @@
   hosts: localhost
   connection: local
   vars_prompt:
-  - name:
-    ansible.builtin.debug:
-      msg: Hi
+    - name: username
+      prompt: What is your username?
+      private: false
+
+    - name: password
+      prompt: What is your password?
+  

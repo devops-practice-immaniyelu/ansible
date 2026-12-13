@@ -4,4 +4,4 @@
   tasks:
   - name:
     ansible.builtin.debug:
-      msg: {{ansible_facts}}
+      var: ansible_facts

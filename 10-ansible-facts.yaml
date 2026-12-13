@@ -1,0 +1,7 @@
+- name: ansible facts
+  hosts:  localhost
+  connection: local
+  tasks:
+  - name:
+    ansible.builtin.debug:
+      msg: {{ansible_facts}}

@@ -8,4 +8,7 @@
 
     - name: password
       prompt: What is your password?
-  
+  tasks:
+  - name: print variable from the file
+    ansible.builtin.debug:
+      msg: "Hello  username {{username}} and password {{password}}"

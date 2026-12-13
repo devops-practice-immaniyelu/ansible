@@ -1,0 +1,8 @@
+- name: file level variables
+  hosts:  localhost
+  connection: local
+  var_files: course.yaml
+  tasks:
+  - name: print variable from the file
+    ansible.builtin.debug:
+      msg: "Hello  I am learning {{connection}} from trainer {{trainer}} ,duration {{duration}}"

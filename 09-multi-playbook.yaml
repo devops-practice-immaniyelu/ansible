@@ -1,0 +1,14 @@
+- name: play1
+  hosts:  localhost
+  connection: local
+  tasks:
+    - name: play1
+      ansible.builtin.debug:
+        msg: "hello mssage from play1"
+- name: play2
+  hosts:  localhost
+  connection: local
+  tasks:
+    - name: play2
+      ansible.builtin.debug:
+        msg: "hello mssage from play2"

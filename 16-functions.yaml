@@ -8,4 +8,4 @@
   - name:
     debug: |
       msg: "{{ fruits | split(',') }}"
-      msg: "{{ fruits | upper }}"
+      msg: "{{ fruits \| upper }}"

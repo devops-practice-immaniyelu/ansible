@@ -4,9 +4,10 @@
   become: yes
   tasks:
   - name: 
-    shell: useradd roboshop ; id roboshop ; userdel roboshop
+    shell: useradd roboshop ; id roboshop 
     register: user_add
     ignore_errors: True
   - name:
     debug:
       msg: print "{{ user_add }}"
+    when: rc == 0 | user is created successfully

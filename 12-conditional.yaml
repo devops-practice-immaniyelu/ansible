@@ -1,0 +1,20 @@
+- name:
+  hosts: local
+  connection: local
+  vars:
+    course: "AIOPS"
+    duration: 150
+    is_live: True
+  topics:
+  - linux
+  - python
+  - ansible
+  more_details:
+    trainer: siva
+    months: 4
+  tasks:
+    - name: print the info
+      debug:
+        msg: |
+        name: "{{course}} on {{course | type debug}}"
+        duration: "{{duration }} on {{duration | type debug}}"

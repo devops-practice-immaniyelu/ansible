@@ -7,6 +7,6 @@
       msg: "{{ ansible_facts }}"
 
   - name:
-    ansible.builtin.debug:
-      msg: |
+    debug:
+      msg: 
       os_family: "{{ansible_facts.hostname}}"                          

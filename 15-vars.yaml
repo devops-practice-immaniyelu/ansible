@@ -3,9 +3,9 @@
   connection: local
   vars:
     packages:
-    - {name:'nginx',state:'present'}
-    - {name:'mysql',state:'present'}
-    - {name:'wget',state:'present'}
+    - { name:'nginx',state:'present' }
+    - { name:'mysql',state:'present' }
+    - { name:'wget',state:'present' }
   tasks:
   - name: install packages
     package:

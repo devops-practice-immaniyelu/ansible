@@ -19,7 +19,7 @@
       instance_type: t3.micro
       tags:
         Environment: "roboshop-{{ item }}"
-    loop: {{ instances }}
+    loop: "{{ instances }}"
     when: action == "create"
     register: "ec2"
   - name: print

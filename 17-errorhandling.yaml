@@ -7,3 +7,6 @@
     shell: useradd roboshop ; id roboshop
     register: user_add
     ignore_errors: True
+  - name:
+    debug:
+      msg: print "{{ user_add }}"

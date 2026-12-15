@@ -18,4 +18,5 @@
       msg: |
         name: "{{ course }} : {{ course | type_debug }} "
         duration: "{{ duration}} : {{ duration | type_debug }}"
+        live : "{{is_live}}: {{is_live| type_debug}}"
       

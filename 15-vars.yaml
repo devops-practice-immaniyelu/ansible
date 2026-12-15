@@ -2,9 +2,12 @@
   hosts: localhost
   connection: local
   vars:
-  - {name:'nginx',state:'present'}
-  - {name:'mysql',state:'present'}
-  - {name:'wget',state:'present'}
+    package:
+    - {name:'nginx',state:'present'}
+    - {name:'mysql',state:'present'}
+    - {name:'wget',state:'present'}
   tasks:
   - name: "{{item.name}}"
     state: "{{item.state}}"
+  loop:
+    {{package}}

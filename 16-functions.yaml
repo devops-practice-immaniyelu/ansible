@@ -3,7 +3,9 @@
   connection: local
   vars: 
     topics: ansible,shell,terraform
+    fruits: apple,banana,orange
   tasks:
   - name:
-    debug:
+    debug: |
       msg: "topics on {{ topics | split(',')}}"
+      msg: {{ fruits | split(',') }}

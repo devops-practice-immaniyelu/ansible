@@ -31,7 +31,6 @@
       record: "{{item.item}}.{{ domain }}"
       type: A
       ttl: 1
-      over_write: True
       value: "{{ item.instances[0].private_ip_address }}"
     loop: "{{ ec2_output.results }}"
     when: action == "create"

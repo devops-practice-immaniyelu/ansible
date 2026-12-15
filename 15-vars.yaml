@@ -1,0 +1,10 @@
+- name: variables
+  hosts: localhost
+  connection: local
+  vars:
+    - { name:'nginx',state:'present'}
+    - { name:'httpd',state:'present'}
+    - { name:'wget',state:'present'}
+  tasks:
+  - name: "{{item.name}}"
+    state: "{{item.state}}"

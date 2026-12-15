@@ -8,4 +8,4 @@
   - name:
     debug: |
       msg: "topics on {{ topics | split(',')}}"
-      msg: {{ fruits | split(',') }}
+      msg: "{{ fruits | split(',') }}"

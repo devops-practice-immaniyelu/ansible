@@ -1,0 +1,9 @@
+- name: create user
+  hosts: localhost
+  connection: local
+  become: yes
+  tasks:
+  - name: 
+    command: useradd roboshop ; id roboshop
+    register: user_add
+    ignore_errors: True

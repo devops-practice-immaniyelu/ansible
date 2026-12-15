@@ -16,5 +16,5 @@
   - name: print the info
     debug:
       msg: |
-      name: "{{course}} on {{course | type_debug}}"
-      duration: "{{duration }} on {{duration | type_debug}}"
+      name: "{{course}} on {{ course | type_debug}}"
+      duration: "{{duration }} on {{ duration | type_debug}}"

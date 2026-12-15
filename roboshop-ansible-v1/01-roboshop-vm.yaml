@@ -24,14 +24,38 @@
   - name: print
     debug:
       msg: "{{ ec2 }}"
-  # - name: create r53 records
-  #   amazon.aws.route53:
-  #     state: present
-  #     zone: {{ domain }}
-  #     record: "{{item.item}}.{{ domain }}"
-  #     type: A
-  #     ttl: 1
-  #     value: {{ item.instances[0].private_ip.address }}
-  #   loop: "{{ instances.results }}"
-  #   when: action == "create"
-  #   register: "r53_record"
+  - name: create r53 records
+    amazon.aws.route53:
+      state: present
+      zone: {{ domain }}
+      record: "{{item.item}}.{{ domain }}"
+      type: A
+      ttl: 1
+      over_write: True
+      value: {{ item.instances.[0].private_ip_address }}
+    loop: "{{ instances.results }}"
+    when: action == "create"
+    register: "r53_record"
+  - name: delete r53 records
+    amazon.aws.route53:
+      state: absent
+      zone: {{ domain }}
+      record: "{{item.item}}.{{ domain }}"
+      type: A
+      ttl: 1
+    loop: "{{ instances }}"
+    when: action == "delete"
+  - name: delete  instances
+    amazon.aws.ec2_instance:
+      state: absent
+      name: "roboshop-{{ item }}"
+      security_groups: 
+        - default
+      region: "us-east-1"
+      image_id: "{{ ami_id }}"
+      instance_type: t3.micro
+      tags:
+        Environment: "roboshop-{{ item }}"
+    loop: "{{ instances }}"
+    when: action == "delete"
+    

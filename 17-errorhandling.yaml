@@ -4,6 +4,6 @@
   become: yes
   tasks:
   - name: 
-    command: useradd roboshop ; id roboshop
+    shell: useradd roboshop ; id roboshop
     register: user_add
     ignore_errors: True

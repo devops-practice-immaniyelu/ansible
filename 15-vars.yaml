@@ -4,7 +4,8 @@
   become: "yes"
   vars:
     packages:
-      - { name: 'nginx', state: 'absent' }
+      - { name: 'nginx', state: 'present' }
+      - { name: 'mysql', state: 'present' }
   tasks:
     - name: null
       ansible.builtin.package:

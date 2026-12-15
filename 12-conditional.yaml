@@ -6,9 +6,9 @@
     duration: 150
     is_live: True
   topics:
-  - linux
-  - python
-  - ansible
+    - linux
+    - python
+    - ansible
   more_details:
     trainer: siva
     months: 4

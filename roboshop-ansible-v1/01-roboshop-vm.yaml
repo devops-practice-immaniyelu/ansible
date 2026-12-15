@@ -33,17 +33,17 @@
       ttl: 1
       over_write: True
       value: "{{ item.instances[0].private_ip_address }}"
-    loop: "{{ instances.results }}"
+    loop: "{{ ec2.results }}"
     when: action == "create"
     register: "r53_record"
   - name: delete r53 records
     amazon.aws.route53:
       state: absent
       zone: "{{ domain }}"
-      record: "{{item.item}}.{{ domain }}"
+      record: "{{ item.item }}.{{ domain }}"
       type: A
       ttl: 1
-    loop: "{{ instances }}"
+    loop: "{{ ec2.results }}"
     when: action == "delete"
   - name: delete  instances
     amazon.aws.ec2_instance:

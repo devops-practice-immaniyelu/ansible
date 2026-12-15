@@ -6,4 +6,4 @@
   tasks:
   - name:
     debug:
-      msg: "topics on {{topics|split(',')}}"
+      msg: "topics on {{topics|split('.')}}"

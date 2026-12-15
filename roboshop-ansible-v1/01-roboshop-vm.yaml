@@ -21,15 +21,18 @@
         Environment: "roboshop-{{ item }}"
     loop: {{ instances }}
     when: action == "create"
-    register: "r53 record"
-  - name: create r53 records
-    amazon.aws.route53:
-      state: present
-      zone: {{ domain }}
-      record: "{{item.item}}.{{ domain }}"
-      type: A
-      ttl: 1
-      value: {{ item.instances[0].private_ip.address }}
-    loop: "{{ instances.results }}"
-    when: action == "create"
-    register: "r53_record"
+    register: "ec2"
+  - name: print
+    debug:
+      msg: {{ ec2 }}
+  # - name: create r53 records
+  #   amazon.aws.route53:
+  #     state: present
+  #     zone: {{ domain }}
+  #     record: "{{item.item}}.{{ domain }}"
+  #     type: A
+  #     ttl: 1
+  #     value: {{ item.instances[0].private_ip.address }}
+  #   loop: "{{ instances.results }}"
+  #   when: action == "create"
+  #   register: "r53_record"

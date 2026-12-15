@@ -1,0 +1,9 @@
+- name:  
+  hosts: localhost  
+  connection: local
+  vars: 
+    topics: ansible,shell,terraform
+  tasks:
+  - name:
+    debug:
+      msg: "topics on {{topics|split(',')}}"

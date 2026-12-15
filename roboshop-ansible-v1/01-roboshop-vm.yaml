@@ -21,9 +21,9 @@
     loop: "{{ instances }}"
     when: action == "create"
     register: "ec2"
-  - name: print
-    debug:
-      msg: "{{ ec2 }}"
+  # - name: print
+  #   debug:
+  #     msg: "{{ ec2 }}"
   - name: create r53 records
     amazon.aws.route53:
       state: present

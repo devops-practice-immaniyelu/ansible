@@ -20,10 +20,10 @@
         Environment: "roboshop-{{ item }}"
     loop: "{{ instances }}"
     when: action == "create"
-    register: "ec2"
+    register: "ec2_output"
   # - name: print
   #   debug:
-  #     msg: "{{ ec2 }}"
+  #     msg: "{{ ec2_ }}"
   - name: create r53 records
     amazon.aws.route53:
       state: present
@@ -33,9 +33,9 @@
       ttl: 1
       over_write: True
       value: "{{ item.instances[0].private_ip_address }}"
-    loop: "{{ ec2.results }}"
+    loop: "{{ ec2_output.results }}"
     when: action == "create"
-    register: "r53_record"
+    #register: "r53_record"
   - name: delete r53 records
     amazon.aws.route53:
       state: absent
@@ -43,7 +43,7 @@
       record: "{{ item.item }}.{{ domain }}"
       type: A
       ttl: 1
-    loop: "{{ ec2.results }}"
+    loop: "{{ ec2_output.results }}"
     when: action == "delete"
   - name: delete  instances
     amazon.aws.ec2_instance:

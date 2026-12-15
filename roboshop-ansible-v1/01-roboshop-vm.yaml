@@ -1,7 +1,6 @@
 - name: create or delete roboshop vms
-  hosts: localhost
+  hosts: local
   connection: local
-  become: yes
   vars:
     instances: ["mongodb"]
     action: create

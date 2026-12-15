@@ -13,8 +13,8 @@
     trainer: siva
     months: 4
   tasks:
-    - name: print the info
-      debug:
-        msg: |
-        name: "{{course}} on {{course | type debug}}"
-        duration: "{{duration }} on {{duration | type debug}}"
+  - name: print the info
+    debug:
+      msg: |
+      name: "{{course}} on {{course | type debug}}"
+      duration: "{{duration }} on {{duration | type debug}}"

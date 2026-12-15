@@ -3,7 +3,7 @@
   connection: local
   vars:
     instances: ["mongodb"]
-    action: delete
+    action: create
     domain: "immaniyelu.shop"
     ami_id: "ami-0055977a6e828a4f4"
   tasks:

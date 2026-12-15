@@ -1,0 +1,12 @@
+- name: Print os is redhat or debian
+  hosts: localhost
+  connection: local
+  tasks:
+  - name: print the redhat
+    debug:
+      msg: "os distrtibution is redhat"
+    when: ansible_facts.os_family == "Redhat"
+  - name: print the debian
+    debug:
+      msg: "os distrtibution is debiam"
+    when: ansible_facts.os_family != "Redhat"

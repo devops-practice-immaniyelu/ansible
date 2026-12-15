@@ -6,6 +6,9 @@
     fruits: apple,banana,orange
   tasks:
   - name:
-    debug: 
+    debug: |
       #msg: "{{ fruits | split(',') }}"
       msg: "{{ fruits | upper }}"
+      msg: "{{ fruits | lower }}"
+      msg: "{{ fruits | capitalize }}"
+      msg: "{{ fruits | trim }}"

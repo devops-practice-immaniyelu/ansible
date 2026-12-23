@@ -17,8 +17,8 @@
   - name: 
     ansible.builtin.lineinfile:
       path: /etc/redis/redis.conf
-      regexp: '^#?protected-mode=yes'
-      line: 'protected-mode=no'
+      regexp: '^#?protected-mode yes'
+      line: 'protected-mode no'
   
   - name: restart redis
     service:

@@ -16,9 +16,9 @@
       replace: '0.0.0.0'
   - name: 
     ansible.builtin.lineinfile:
-    path: /etc/redis/redis.conf
-    regexp: '^#?protected-mode=yes'
-    line: 'protected-mode=no'
+      path: /etc/redis/redis.conf
+      regexp: '^#?protected-mode=yes'
+      line: 'protected-mode=no'
   
   - name: restart redis
     service:

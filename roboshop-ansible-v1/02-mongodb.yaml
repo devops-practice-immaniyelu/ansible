@@ -1,5 +1,6 @@
 - name: configure mongodb
   hosts: localhost
+  connection: local
   become: yes 
   tasks: 
   - name: "copy mongo.repo file"

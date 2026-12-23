@@ -19,17 +19,7 @@
       name: mongod  
       state: started
       enabled: True
-
-  # - name: file change mongod.conf
-  #   replace:
-  #     path: /etc/mongod.conf
-  #     regexp: '127.0.0.1'
-  #     replace: '0.0.0.0'
-
-  # - name: start service
-  #   service:
-  #     name: mongod  
-  #     state: restarted
+      
   - name: allow remote connections
     replace:
       path: /etc/mongod.conf
